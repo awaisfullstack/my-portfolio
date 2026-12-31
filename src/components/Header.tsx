@@ -1,3 +1,4 @@
+import { m, useScroll } from 'motion/react'
 import { useState, useRef } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { wrap, headerAction } from '../ui'
@@ -10,6 +11,7 @@ type HeaderProps = { navigation: readonly { id: string; label: string }[] }
 export function Header({ navigation }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const active = useActiveSection()
+  const { scrollYProgress } = useScroll()
   const menu = useRef<HTMLButtonElement>(null)
   return (
     <header
@@ -84,6 +86,11 @@ export function Header({ navigation }: HeaderProps) {
           ))}
         </nav>
       </div>
+      <m.div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand motion-reduce:hidden"
+        style={{ scaleX: scrollYProgress }}
+      />
     </header>
   )
 }

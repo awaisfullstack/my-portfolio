@@ -35,6 +35,12 @@ To add a section, create a component in `src/sections` that accepts `{ id }: { i
 
 Edit Tailwind utilities in the React components. Shared button, layout, tag and gallery classes live in `src/ui.ts`. The Tailwind theme, font, global defaults and motion settings live in `src/styles.css`.
 
+### Animations
+
+[Reveal](src/components/Reveal.tsx) uses React Intersection Observer to trigger a Motion entrance once per mount. Use `<Reveal as="article" delay={0.06}>` for a card. The delay is in seconds. The component renders a div by default. Keep the observed element in the normal page layout so it can enter the viewport.
+
+[main.tsx](src/main.tsx) registers Motion's DOM animation features and respects the device's reduced-motion setting. Import `m` from `motion/react` for interactive elements. The header tracks scroll progress with a motion value, so it can update without rerendering React on each scroll event. Hero keyframes remain in Tailwind. Run `npm run build && npm test` to check both motion preferences.
+
 ### Light and dark modes
 
 The script in `index.html` reads the saved `portfolio-theme` preference before the first paint. If no preference is saved, it uses the operating system setting. [ThemeToggle](src/components/ThemeToggle.tsx) updates the root `dark` class and saves the choice when storage is available.

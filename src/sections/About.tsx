@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal'
 import { GraduationCap, ArrowUpRight } from 'lucide-react'
 import { SectionTitle } from '../components/SectionTitle'
 import { section } from '../ui'
@@ -22,7 +23,7 @@ export function About({ id }: { id: string }) {
           typing before sending a request, and the API returns a filtered page of results.
         </p>
       </div>
-      <div className="reveal max-[1001px]:mt-[26px] max-[741px]:py-6 max-[741px]:px-[18px] self-center rounded-3xl bg-[#f5f8ff] dark:bg-surface p-[34px]">
+      <Reveal className="max-[1001px]:mt-[26px] max-[741px]:py-6 max-[741px]:px-[18px] self-center rounded-3xl bg-[#f5f8ff] dark:bg-surface p-[34px]">
         <div className="relative pl-10 max-[741px]:pl-8">
           <GraduationCap className="absolute top-px left-0 text-brand max-[741px]:size-5" />
           <h3 className="text-[18px] mb-1">BS in Information Technology</h3>
@@ -31,7 +32,7 @@ export function About({ id }: { id: string }) {
             View certificates <ArrowUpRight size={18} />
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

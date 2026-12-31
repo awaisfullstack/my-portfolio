@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal'
 import { useState } from 'react'
 import { Award, ArrowUpRight } from 'lucide-react'
 import { DetailDialog } from '../components/DetailDialog'
@@ -15,18 +16,25 @@ export function Certificates({ id }: { id: string }) {
         An apprenticeship in full stack development and training in web development, cloud and AI.
       </SectionTitle>
       <div className="grid gap-5 md:grid-cols-2">
-        {certificates.map((certificate) => (
-          <article
+        {certificates.map((certificate, index) => (
+          <Reveal
+            as="article"
+            delay={(index % 3) * 0.06}
             key={certificate.name}
             className={
               panel +
               ' certificate group relative flex items-start gap-5 max-[541px]:flex-col max-[541px]:gap-3 ' +
-              (certificate.featured ? 'bg-[linear-gradient(110deg,#edf4ff,#f9fbff)] dark:bg-[linear-gradient(110deg,#1c345e,#131e33)] md:col-span-2' : '')
+              (certificate.featured
+                ? 'bg-[linear-gradient(110deg,#edf4ff,#f9fbff)] dark:bg-[linear-gradient(110deg,#1c345e,#131e33)] md:col-span-2'
+                : '')
             }
           >
             <div
               className={
-                iconBox + (certificate.featured ? ' bg-action text-white' : ' bg-[#eff4ff] dark:bg-line text-brand')
+                iconBox +
+                (certificate.featured
+                  ? ' bg-action text-white'
+                  : ' bg-[#eff4ff] dark:bg-line text-brand')
               }
             >
               <Award />
@@ -44,7 +52,7 @@ export function Certificates({ id }: { id: string }) {
                 View details <ArrowUpRight size={17} />
               </button>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
       {selected && (

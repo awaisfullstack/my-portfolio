@@ -1,3 +1,4 @@
+import { m } from 'motion/react'
 import { Moon, Sun } from 'lucide-react'
 import { useState } from 'react'
 
@@ -27,7 +28,14 @@ export function ThemeToggle() {
       className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-surface
         text-ink hover:border-brand hover:text-brand active:scale-95 max-[741px]:size-9"
     >
-      {dark ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}
+      <m.span
+        key={String(dark)}
+        initial={{ rotate: -55, scale: 0.7 }}
+        animate={{ rotate: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 340, damping: 19 }}
+      >
+        {dark ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}
+      </m.span>
     </button>
   )
 }

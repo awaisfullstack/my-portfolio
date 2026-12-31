@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal'
 import { roles } from '../content/experience'
 import { SectionTitle } from '../components/SectionTitle'
 import { section } from '../ui'
@@ -13,10 +14,12 @@ export function Experience({ id }: { id: string }) {
     >
       <SectionTitle label="Career" title="Experience" />
       <div className="max-[1001px]:pl-1.5">
-        {roles.map((role) => (
-          <article
+        {roles.map((role, index) => (
+          <Reveal
+            as="article"
+            delay={(index % 3) * 0.06}
             key={role.company}
-            className="reveal relative pb-10 pl-8 border-l border-[#cfdbf0] dark:border-line last:pb-0 last:border-0
+            className="relative pb-10 pl-8 border-l border-[#cfdbf0] dark:border-line last:pb-0 last:border-0
                 before:absolute before:top-[9px] before:-left-1.5 before:size-[11px]
                 before:rounded-full before:bg-brand before:ring-[6px] before:ring-[#e8efff] dark:before:ring-surface
                 max-[741px]:pl-[22px]"
@@ -29,7 +32,7 @@ export function Experience({ id }: { id: string }) {
             </div>
             <strong className="inline-block mt-1.5 mb-3 text-brand">{role.company}</strong>
             <p>{role.detail}</p>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Reveal } from '../components/Reveal'
 import { SectionTitle } from '../components/SectionTitle'
 import { BrandIcon } from '../components/BrandIcon'
 import { skills, tech } from '../content/skills'
@@ -36,8 +37,8 @@ export function Skills({ id }: { id: string }) {
       </SectionTitle>
       <TechStack />
       <div className="skill-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map(({ name, icon: Icon, items, exploring }) => (
-          <article key={name} className={panel}>
+        {skills.map(({ name, icon: Icon, items, exploring }, index) => (
+          <Reveal as="article" delay={(index % 3) * 0.06} key={name} className={panel}>
             <div className={iconBox + ' mb-5 bg-[#eff4ff] dark:bg-line text-brand'}>
               <Icon />
             </div>
@@ -50,7 +51,7 @@ export function Skills({ id }: { id: string }) {
                 </li>
               ))}
             </ul>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

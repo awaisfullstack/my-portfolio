@@ -13,8 +13,10 @@
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "lucide-react": "^1.97.0",
+    "motion": "^15.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-intersection-observer": "^11.0.1",
     "simple-icons": "^16.42.0"
   },
   "devDependencies": {

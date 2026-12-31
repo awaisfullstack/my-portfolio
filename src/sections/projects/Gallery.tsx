@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from 'motion/react'
 import { gallery } from '../../ui'
 import type { Project } from '../../content/projects'
 import { useState } from 'react'
@@ -11,6 +12,7 @@ const thumbnail =
   'aria-pressed:outline-offset-2 max-[541px]:w-[29%] max-[541px]:text-[12px] max-[541px]:[&_svg]:w-4'
 
 export function Gallery({ project }: { project: Project }) {
+  const reduced = useReducedMotion()
   const [selection, select] = useState<number | 'video'>(0)
   return (
     <div className={gallery}>
@@ -25,7 +27,11 @@ export function Gallery({ project }: { project: Project }) {
           muted
         />
       ) : (
-        <img
+        <m.img
+          key={selection}
+          initial={reduced ? false : { opacity: 0.4, scale: 0.975 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.22, ease: 'easeOut' }}
           className={media}
           src={project.images[selection]}
           alt={project.name + ' interface, view ' + (selection + 1)}

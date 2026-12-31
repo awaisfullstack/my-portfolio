@@ -1,3 +1,4 @@
+import { Reveal } from './Reveal'
 import type { ReactNode } from 'react'
 import { label as labelStyle } from '../ui'
 
@@ -11,7 +12,7 @@ export function SectionTitle({
   children?: ReactNode
 }) {
   return (
-    <div className="reveal mb-10 max-[741px]:mb-7 [#about_&]:mb-6">
+    <Reveal className="mb-10 max-[741px]:mb-7 [#about_&]:mb-6">
       <span
         className={
           labelStyle +
@@ -25,6 +26,6 @@ export function SectionTitle({
         <b className="text-brand">.</b>
       </h2>
       {children && <p className="mt-4 max-w-[620px] text-[clamp(16px,1.35vw,19px)]">{children}</p>}
-    </div>
+    </Reveal>
   )
 }
