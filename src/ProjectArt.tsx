@@ -120,7 +120,7 @@ function Risk() {
 
 export function ProjectArt({ id }: { id: string }) {
   return (
-    <span className={'art ' + id} aria-hidden="true">
+    <span className={'art grid w-full aspect-[1.43] items-end justify-items-center overflow-hidden rounded-[20px] ' + id} aria-hidden="true">
       <svg viewBox="0 0 400 240">
         {id === 'caisro' ? <Risk /> : <Workspace dashboard={id === 'dashboard'} />}
       </svg>

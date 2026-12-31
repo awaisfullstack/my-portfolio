@@ -53,7 +53,7 @@ function Icon({ icon, color = 'currentColor' }: { icon: SimpleIcon; color?: stri
 
 function Socials() {
   return (
-    <div className="socials">
+    <div className="socials flex items-center gap-[18px]">
       <a href="https://github.com/awaisfullstack" target="_blank" rel="noreferrer" aria-label="GitHub">
         <Icon icon={siGithub} />
       </a>
@@ -93,6 +93,7 @@ function Header() {
   }, [])
   return (
     <header
+      className="sticky top-0 z-5 border-0 border-b border-solid border-line bg-white/94 backdrop-blur-[18px]"
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           setOpen(false)
@@ -104,22 +105,22 @@ function Header() {
       }}
     >
       <div
-        className="wrap bar"
+        className="wrap relative flex h-(--bar) items-center justify-between"
         onClick={(e) => {
           if ((e.target as Element).closest('a')) setOpen(false)
         }}
       >
-        <a className="brand" href="#home" aria-label="Awais home">
+        <a className="brand flex items-center text-[26px] font-extrabold tracking-[-.06em]" href="#home" aria-label="Awais home">
           <img src="/mark.svg" alt="" />
           Awais<span>.</span>
         </a>
-        <div className="actions">
+        <div className="actions order-1 flex items-center gap-[27px]">
           <Socials />
           <a className="btn dark" href="#contact">
             Let’s talk <ArrowUpRight size={18} />
           </a>
           <button
-            className="toggle"
+            className="hidden max-[741px]:block max-[741px]:p-2 max-[741px]:-mr-2"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="menu"
@@ -147,8 +148,8 @@ function Header() {
 
 function Illustration() {
   return (
-    <div className="illustration" aria-hidden="true">
-      <svg className="orbit" viewBox="0 0 560 500" fill="none">
+    <div className="illustration relative aspect-[560/500] w-full" aria-hidden="true">
+      <svg className="orbit absolute size-full" viewBox="0 0 560 500" fill="none">
         <path
           d="M73 363Q49 336 26 260C-10 180 123 57 256 56S555 120 525 262Q515 310 493 338"
           stroke="#9dbbff"
@@ -169,7 +170,7 @@ function Illustration() {
         />
       </svg>
       <img
-        className="avatar"
+        className="avatar absolute bottom-[3%] left-[14%] h-auto w-[77%]"
         src="/developer.webp"
         width="1254"
         height="1254"
@@ -192,9 +193,9 @@ function Illustration() {
 function Hero() {
   return (
     <section id="home">
-      <div className="wrap hero">
+      <div className="wrap hero grid grid-cols-2 items-center">
         <div className="intro">
-          <div className="availability">
+          <div className="availability flex w-fit items-center gap-2.5 rounded-full border border-solid border-[#c8efdc] bg-[#f2fcf7] px-3.5 py-[7px] text-[13px] font-[650] text-[#146442]">
             <i />
             Available for work
           </div>
@@ -213,7 +214,7 @@ function Hero() {
               </svg>
             </span>
           </h1>
-          <p className="role">
+          <p className="role flex items-center gap-3 font-bold tracking-[-.042em]">
             <CodeXml strokeWidth={2.5} />
             Full Stack Developer
           </p>
@@ -221,22 +222,22 @@ function Hero() {
             I build fast, accessible web applications with React, Next.js, and Node.js, from the
             interface to the API.
           </p>
-          <div className="buttons">
-            <a className="btn primary" href="#projects">
+          <div className="buttons mt-[30px] flex items-center gap-[15px]">
+            <a className="btn primary bg-brand text-white shadow-[0_6px_16px_#215cff25]" href="#projects">
               View projects <ArrowDown />
             </a>
-            <a className="btn outline" href="/Muhammad-Awais-CV.pdf" download>
+            <a className="btn secondary" href="/Muhammad-Awais-CV.pdf" download>
               Download CV <Download />
             </a>
           </div>
         </div>
         <Illustration />
       </div>
-      <div className="wrap stack">
+      <div className="wrap stack flex min-h-[108px] items-center gap-[3.3%] border-0 border-y border-solid border-line">
         <h2>Tech stack</h2>
-        <ul>
+        <ul className="flex flex-1 list-none items-center justify-between p-0">
           {tech.map(([icon, name, color]) => (
-            <li key={name}>
+            <li key={name} className="flex items-center">
               <Icon icon={icon} color={color} />
               {name}
             </li>
@@ -270,6 +271,7 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
   }, [])
   return (
     <dialog
+      className="w-[92%] max-w-[580px] max-h-[88dvh] rounded-[22px] border-none p-0 text-inherit"
       ref={dialog}
       aria-labelledby="project-title"
       onClose={close}
@@ -278,7 +280,7 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
       }}
     >
       <article>
-        <button className="close" aria-label="Close project" onClick={() => dialog.current?.close()}>
+        <button className="absolute right-4 top-4 rounded-full bg-[#eef3fa] p-2 hover:bg-[#dde8ff]" aria-label="Close project" onClick={() => dialog.current?.close()}>
           <X />
         </button>
         <p className="eyebrow">{project.subtitle}</p>
@@ -290,7 +292,7 @@ function ProjectDialog({ project, close }: { project: Project; close: () => void
             <li key={line}>{line}</li>
           ))}
         </ul>
-        <div className="tags">
+        <div className="tags mt-[18px] flex flex-wrap gap-[7px]">
           {project.stack.map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
@@ -305,20 +307,20 @@ function Projects() {
   return (
     <section className="wrap section" id="projects">
       <SectionTitle label="Portfolio" title="Selected projects" />
-      <div className="cards">
+      <div className="grid grid-cols-3 gap-[2.4%] max-[1001px]:gap-4 max-[821px]:grid-cols-1 max-[821px]:gap-[42px]">
         {projects.map((project) => (
           <button
             key={project.id}
-            className="card"
+            className="card min-w-0 text-left max-[1001px]:flex max-[1001px]:flex-col"
             onClick={() => setSelected(project)}
             aria-haspopup="dialog"
           >
             <ProjectArt id={project.id} />
-            <span className="card-title">
+            <span className="card-title flex items-center justify-between gap-2">
               {project.name} <ArrowUpRight />
             </span>
             <span className="subtitle">{project.subtitle}</span>
-            <span className="tags">
+            <span className="tags mt-[18px] flex flex-wrap gap-[7px]">
               {project.stack.slice(0, 3).map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
@@ -334,12 +336,12 @@ function Projects() {
 function Background() {
   return (
     <>
-      <section id="experience" className="wrap section split">
+      <section id="experience" className="wrap section split grid grid-cols-[35%_1fr] gap-[5%] border-0 border-t border-solid border-line">
         <SectionTitle label="Career" title="Experience" />
         <div className="roles">
           {roles.map((role) => (
             <article key={role.company}>
-              <div className="position">
+              <div className="position flex items-center justify-between gap-2">
                 <h3>{role.title}</h3>
                 <span>{role.dates}</span>
               </div>
@@ -349,7 +351,7 @@ function Background() {
           ))}
         </div>
       </section>
-      <section id="about" className="wrap section split">
+      <section id="about" className="wrap section split grid grid-cols-[35%_1fr] gap-[5%] border-0 border-t border-solid border-line">
         <div>
           <SectionTitle label="Background" title="About me" />
           <p>
@@ -361,7 +363,7 @@ function Background() {
             typing before sending a request, and the API returns a filtered page of results.
           </p>
         </div>
-        <div className="skills">
+        <div className="skills self-center rounded-3xl bg-[#f5f8ff] p-[34px]">
           <div>
             <Layers />
             <h3>Frontend</h3>
@@ -401,13 +403,13 @@ function Contact() {
     }
   }
   return (
-    <footer id="contact">
+    <footer id="contact" className="bg-ink pt-[75px] text-center text-white">
       <div className="wrap">
         <h2>
           Let’s talk<span>.</span>
         </h2>
         <p>Have a project or role in mind? Get in touch.</p>
-        <div className="buttons">
+        <div className="buttons mt-[30px] flex items-center gap-[15px]">
           <a href={'mailto:' + email}>
             <Mail />
             {email}
@@ -419,7 +421,7 @@ function Contact() {
         <div className="feedback" role="status">
           {message}
         </div>
-        <div className="bottom">
+        <div className="bottom flex items-center gap-[26px] border-0 border-t border-solid border-[#ffffff26] py-[25px]">
           <small>© {new Date().getFullYear()} Muhammad Awais</small>
           <Socials />
           <a href="#home" aria-label="Back to top">

@@ -1,6 +1,6 @@
 # Muhammad Awais — portfolio
 
-A responsive React and TypeScript site built with Vite. Fonts and artwork are served locally. No API keys or external services are required.
+A responsive React and TypeScript site built with Vite and Tailwind CSS v4. Fonts and artwork are served locally. No API keys or external services are required.
 
 ## Development
 
