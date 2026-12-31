@@ -14,4 +14,10 @@ Use Node.js 24 and npm. Run these commands from the repository root.
 
 ## Content
 
-Edit projects, roles and email in `src/data.ts`. The introduction, social links and skills are in `src/main.tsx`. The project illustrations in `src/ProjectArt.tsx` use sample data. The generated avatar is in `public/developer.webp`. Keep the public CV at `public/Muhammad-Awais-CV.pdf` free of private contact details.
+The build includes `/`, `/skills/`, `/certificates/` and `/contact/`. Deploy the entire `dist/` directory at the site root. The contact form opens a draft in the visitor’s default email app.
+
+- Edit the skills and certificate lists in `src/Pages.tsx` and the project entries, roles and email in `src/data.ts`.
+- To replace a sample project, update its name, subtitle, summary, highlights and stack. Remove `sample: true` when it represents real work.
+- Replace `...preview('id')` with `images: ['/projects/first.png', '/projects/second.png'], video: '/projects/demo.mp4'`. Put files under `public/projects/`. Alternatively keep the helper and replace the files using the same names. Images use a 5:3 aspect ratio.
+- Add `url: 'https://your-project.example'` for a live project link. Until then the link opens a local demo with sample media.
+- The generated avatar is in `public/developer.webp`. Keep the public CV at `public/Muhammad-Awais-CV.pdf` free of private contact details.

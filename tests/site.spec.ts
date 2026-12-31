@@ -47,3 +47,80 @@ test('portfolio navigation, projects, contact and résumé', async ({ page }, te
   await expect(page.locator('h1')).toBeInViewport()
   expect(errors).toEqual([])
 })
+
+test('dedicated pages, CV skills and certificates', async ({ page }, testInfo) => {
+  await page.goto('/')
+  await expect(page.locator('.stack')).toHaveCount(0)
+  for (const name of ['Skills', 'Certificates', 'Contact', 'Projects']) {
+    if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open menu' }).click()
+    await page.locator('nav').getByText(name, { exact: true }).click()
+    if (name === 'Projects') {
+      await expect(page.locator('#projects h2')).toBeInViewport()
+      break
+    }
+    await expect(page).toHaveURL('/' + name.toLowerCase() + '/')
+    await page.reload()
+    await expect(page.locator('h1')).toBeVisible()
+    expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
+    if (name === 'Skills') {
+      for (const skill of [
+        'HTML5',
+        'CSS3',
+        'Tailwind CSS',
+        'JavaScript (ES6+)',
+        'TypeScript',
+        'React.js',
+        'Redux Toolkit',
+        'RTK Query',
+        'Next.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'REST APIs',
+        'NestJS',
+        'PostgreSQL',
+        'SQL',
+        'Sequelize',
+        'Git',
+        'GitHub',
+        'Python',
+        'GenAI',
+        'Cloud computing',
+        'Workflow automation',
+      ]) {
+        await expect(page.locator('.skill-grid').getByText(skill, { exact: true })).toBeVisible()
+      }
+    } else if (name === 'Certificates') {
+      await expect(page.locator('.certificate')).toHaveCount(5)
+    } else {
+      await page.getByText('Open email draft').click()
+      await expect(page.locator('input[name=name]')).toBeFocused()
+    }
+  }
+})
+
+test('all nine galleries, video playback and demo links', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/')
+  const cards = page.locator('.card')
+  await expect(cards).toHaveCount(9)
+  for (const card of await cards.all()) {
+    await card.click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
+    for (const i of [1, 2]) {
+      await dialog.getByLabel('Show image ' + i).click()
+      await expect
+        .poll(() => dialog.locator('img.media').evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0)
+    }
+    await dialog.getByLabel('Show video').click()
+    await expect.poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
+    await expect(dialog.getByRole('link')).toHaveAttribute('href', /demo=/)
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  }
+  await page.goto('/?demo=scribe')
+  await expect(page.locator('h1')).toHaveText('Scribe AI')
+})
