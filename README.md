@@ -12,6 +12,10 @@ Use Node.js 24 and npm. Run these commands from the repository root.
 - `npm test` runs Playwright against that build on port 4173. Run the build again after edits. The tests use system Chromium at `/usr/bin/chromium` when available. Otherwise install the browser with `npx playwright install chromium`.
 - `npm run preview` serves the most recent production build locally.
 
+## Styling
+
+Edit Tailwind utilities in the React components. Shared button, layout, tag and gallery classes live in `src/ui.ts`. The Tailwind theme, font, global defaults and motion settings live in `src/styles.css`.
+
 ## Content
 
 All portfolio sections share one page. The previous Skills, Certificates and Contact URLs redirect to their section anchors. Deploy the entire `dist/` directory at the site root. The contact form opens a draft in the visitor’s default email app.

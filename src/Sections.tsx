@@ -1,3 +1,5 @@
+import { section, label as labelStyle, eyebrow, primary, tag, gallery } from './ui'
+
 import { DetailDialog } from './DetailDialog'
 import { useState, type ReactNode } from 'react'
 import {
@@ -127,6 +129,13 @@ const certificates = [
   },
 ]
 
+const panel =
+  'border border-line rounded-[22px] p-[clamp(22px,2.5vw,36px)] shadow-[0_8px_28px_#12265606] ' +
+  'transition duration-250 hover:border-[#c5d7fc] hover:shadow-[0_10px_34px_#1226560d]'
+const panelTitle = 'text-[clamp(21px,1.8vw,26px)] my-2 leading-[1.3]'
+const iconBox = 'grid size-12 shrink-0 place-items-center rounded-2xl'
+const field =
+  'block w-full mt-[9px] rounded-[11px] border border-[#cdd8ec] bg-white p-3.5 font-[450] resize-y'
 export function SectionTitle({
   label,
   title,
@@ -137,36 +146,43 @@ export function SectionTitle({
   children?: ReactNode
 }) {
   return (
-    <div className="heading">
-      <span>{label}</span>
+    <div className="reveal mb-10 max-[741px]:mb-7 [#about_&]:mb-6">
+      <span
+        className={
+          labelStyle +
+          ' text-[13px] max-[741px]:text-[11px] before:w-[25px] before:h-0.5 before:bg-current'
+        }
+      >
+        {label}
+      </span>
       <h2>
         {title}
         <b className="text-brand">.</b>
       </h2>
-      {children && <p>{children}</p>}
+      {children && <p className="mt-4 max-w-[620px] text-[clamp(16px,1.35vw,19px)]">{children}</p>}
     </div>
   )
 }
 
 export function Skills({ children }: { children: ReactNode }) {
   return (
-    <section id="skills" className="wrap section border-0 border-t border-solid border-line">
+    <section id="skills" className={section}>
       <SectionTitle label="Toolkit" title="Skills">
         From responsive React interfaces to API design, authentication and database migrations.
       </SectionTitle>
       {children}
       <div className="skill-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map(({ name, icon: Icon, items }, index) => (
-          <article key={name} className="panel">
-            <div className="icon-box">
+          <article key={name} className={panel}>
+            <div className={iconBox + ' mb-5 bg-[#eff4ff] text-brand'}>
               <Icon />
             </div>
-            <h3>{name}</h3>
+            <h3 className={panelTitle}>{name}</h3>
             {index >= 6 && <p className="text-sm font-semibold text-brand">Exploring</p>}
-            <ul className="tags mt-4 flex list-none flex-wrap gap-2 p-0">
+            <ul className="mt-4 flex list-none flex-wrap gap-2 p-0">
               {items.map((item) => (
                 <li key={item}>
-                  <span className="inline-block">{item}</span>
+                  <span className={tag + ' inline-block'}>{item}</span>
                 </li>
               ))}
             </ul>
@@ -181,7 +197,7 @@ export function Certificates() {
   const [selected, setSelected] = useState<(typeof certificates)[number]>()
 
   return (
-    <section id="certificates" className="wrap section border-0 border-t border-solid border-line">
+    <section id="certificates" className={section}>
       <SectionTitle label="Learning" title="Certificates">
         An apprenticeship in full stack development and training in web development, cloud and AI.
       </SectionTitle>
@@ -189,17 +205,21 @@ export function Certificates() {
         {certificates.map((certificate, i) => (
           <article
             key={certificate.name}
-            className={'panel certificate relative ' + (i === 0 ? 'featured md:col-span-2' : '')}
+            className={
+              panel +
+              ' certificate group relative flex items-start gap-5 max-[541px]:flex-col max-[541px]:gap-3 ' +
+              (i === 0 ? 'bg-[linear-gradient(110deg,#edf4ff,#f9fbff)] md:col-span-2' : '')
+            }
           >
-            <div className="icon-box">
+            <div className={iconBox + (i === 0 ? ' bg-brand text-white' : ' bg-[#eff4ff] text-brand')}>
               <Award />
             </div>
             <div>
-              <p className="text-sm font-bold">{certificate.issuer}</p>
-              <h3>{certificate.name}</h3>
+              <p className="text-sm font-bold text-brand">{certificate.issuer}</p>
+              <h3 className={panelTitle}>{certificate.name}</h3>
               <p>{certificate.topic}</p>
               <button
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand after:absolute after:inset-0 after:rounded-[22px] after:content-['']"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand group-hover:underline underline-offset-4 after:absolute after:inset-0 after:rounded-[22px] after:content-['']"
                 aria-label={'View details for ' + certificate.name}
                 aria-haspopup="dialog"
                 onClick={() => setSelected(certificate)}
@@ -212,7 +232,7 @@ export function Certificates() {
       </div>
       {selected && (
         <DetailDialog kind="certificate" close={() => setSelected(undefined)}>
-          <div className="gallery">
+          <div className={gallery}>
             <a
               href={selected.image}
               target="_blank"
@@ -230,21 +250,25 @@ export function Certificates() {
             </a>
           </div>
           <article>
-            <p className="eyebrow">{selected.issuer}</p>
-            <h2 id="certificate-title">{selected.name}</h2>
+            <p className={eyebrow}>{selected.issuer}</p>
+            <h2 id="certificate-title" className="text-[clamp(24px,3vw,36px)] leading-[1.2]">
+              {selected.name}
+            </h2>
             <p className="mb-4 font-semibold text-ink">{selected.topic}</p>
             <p>{selected.description}</p>
             <h3>Related skills</h3>
-            <div className="tags mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {selected.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
+                <span className={tag} key={skill}>
+                  {skill}
+                </span>
               ))}
             </div>
           </article>
         </DetailDialog>
       )}
       <a
-        className="btn primary mt-8 w-fit bg-brand text-white"
+        className={primary + ' mt-8 w-fit'}
         href="/Muhammad-Awais-CV.pdf"
         target="_blank"
         rel="noreferrer"
@@ -258,10 +282,7 @@ export function Certificates() {
 export function Contact({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState(false)
   return (
-    <section
-      id="contact"
-      className="wrap section border-0 border-t border-solid border-line grid items-start gap-10 lg:grid-cols-2"
-    >
+    <section id="contact" className={section + ' grid items-start gap-10 lg:grid-cols-2'}>
       <div>
         <SectionTitle label="Contact" title="Let’s talk">
           Have a project or role in mind? Tell me what you’re building, your timeline and how I can help.
@@ -277,7 +298,7 @@ export function Contact({ children }: { children: ReactNode }) {
         </div>
       </div>
       <form
-        className="panel grid gap-5"
+        className={panel + ' grid gap-5 bg-[#f6f9ff] [&_label]:font-bold [&_label]:text-[15px]'}
         onChange={() => setDraft(false)}
         onSubmit={(e) => {
           e.preventDefault()
@@ -296,15 +317,23 @@ export function Contact({ children }: { children: ReactNode }) {
       >
         <label>
           Your name
-          <input required pattern=".*\S.*" name="name" autoComplete="name" maxLength={80} />
+          <input
+            className={field}
+            required
+            pattern=".*\S.*"
+            name="name"
+            autoComplete="name"
+            maxLength={80}
+          />
         </label>
         <label>
           Email address
-          <input required type="email" name="email" autoComplete="email" />
+          <input className={field} required type="email" name="email" autoComplete="email" />
         </label>
         <label>
           Message
           <textarea
+            className={field}
             required
             name="message"
             rows={5}
@@ -312,7 +341,7 @@ export function Contact({ children }: { children: ReactNode }) {
             placeholder="Tell me about your project or opportunity…"
           />
         </label>
-        <button className="btn primary bg-brand text-white">
+        <button className={primary}>
           <Mail />
           Open email draft
         </button>
