@@ -10,7 +10,9 @@ type Props = {
 export function DetailDialog({ kind, close, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
-    const current = dialog.current!
+    // The native modal handles focus trapping, Escape and focus restoration.
+    const current = dialog.current
+    if (!current) return
     current.showModal()
     return () => current.close()
   }, [])

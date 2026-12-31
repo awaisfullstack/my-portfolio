@@ -6,9 +6,7 @@ export default defineConfig({
   testDir: 'tests',
   use: {
     baseURL,
-    launchOptions: {
-      executablePath: existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined,
-    },
+    launchOptions: existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {},
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },

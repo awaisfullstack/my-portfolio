@@ -3,24 +3,25 @@ export type Project = {
   name: string
   subtitle: string
   summary: string
-  highlights: string[]
-  stack: string[]
+  highlights: readonly string[]
+  stack: readonly string[]
   sample?: boolean
   url?: string
-  images: string[]
+  images: readonly [cover: string, ...screenshots: string[]]
   video: string
 }
 
-function preview(id: string) {
+// The same ID drives demo links and the default filenames in public/projects.
+function preview(id: string): Pick<Project, 'id' | 'images' | 'video'> {
   return {
+    id,
     images: [`/projects/${id}-0.png`, `/projects/${id}-1.png`],
     video: `/projects/${id}.mp4`,
   }
 }
 
-export const projects: Project[] = [
+export const projects: readonly Project[] = [
   {
-    id: 'worksync',
     ...preview('worksync'),
     name: 'WorkSync',
     subtitle: 'Team task and shift management',
@@ -44,7 +45,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'caisro',
     ...preview('caisro'),
     name: 'Caisro',
     subtitle: 'Human risk intelligence',
@@ -58,7 +58,6 @@ export const projects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
   },
   {
-    id: 'dashboard',
     ...preview('dashboard'),
     name: 'MERN Dashboard',
     subtitle: 'User management and administration',
@@ -72,7 +71,6 @@ export const projects: Project[] = [
     stack: ['React', 'Node.js', 'MongoDB', 'Express', 'TypeScript', 'Tailwind CSS'],
   },
   {
-    id: 'scribe',
     ...preview('scribe'),
     sample: true,
     name: 'Scribe AI',
@@ -86,7 +84,6 @@ export const projects: Project[] = [
     stack: ['Python', 'Next.js', 'GenAI', 'FastAPI', 'PostgreSQL'],
   },
   {
-    id: 'relay',
     ...preview('relay'),
     sample: true,
     name: 'Relay',
@@ -101,7 +98,6 @@ export const projects: Project[] = [
     stack: ['Node.js', 'React', 'Redis', 'TypeScript', 'PostgreSQL'],
   },
   {
-    id: 'atlas',
     ...preview('atlas'),
     sample: true,
     name: 'Atlas Cloud',
@@ -115,7 +111,6 @@ export const projects: Project[] = [
     stack: ['Azure', 'Next.js', 'Python', 'Docker', 'FastAPI'],
   },
   {
-    id: 'ledger',
     ...preview('ledger'),
     sample: true,
     name: 'Ledgerly',
@@ -129,7 +124,6 @@ export const projects: Project[] = [
     stack: ['React', 'NestJS', 'PostgreSQL', 'Sequelize', 'TypeScript'],
   },
   {
-    id: 'studio',
     ...preview('studio'),
     sample: true,
     name: 'Forma',
@@ -143,7 +137,6 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Tailwind CSS', 'Stripe', 'MongoDB', 'Node.js'],
   },
   {
-    id: 'pulse',
     ...preview('pulse'),
     sample: true,
     name: 'PulseDesk',
@@ -158,29 +151,3 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Express', 'React', 'MongoDB', 'Socket.IO'],
   },
 ]
-
-export const roles = [
-  {
-    company: 'Brackets (Pvt.) Ltd.',
-    title: 'Full Stack Developer',
-    dates: 'Mar 2026 – Aug 2026',
-    detail:
-      'Built Next.js applications and REST APIs with NestJS and Express. Implemented role-based access, designed PostgreSQL and MongoDB schemas, and managed migrations with Sequelize.',
-  },
-  {
-    company: 'Appcrates',
-    title: 'Frontend Developer',
-    dates: 'Oct 2025 – Feb 2026',
-    detail:
-      'Built responsive interfaces with Next.js, TypeScript and shadcn/ui. Used Redux Toolkit and RTK Query for data fetching and caching, and implemented protected routes.',
-  },
-  {
-    company: 'Tecnosphere',
-    title: 'Frontend Developer Intern',
-    dates: 'Jun 2025 – Sep 2025',
-    detail:
-      'Turned interface designs into reusable React components and connected them to REST APIs to display live data.',
-  },
-]
-
-export const email = 'awaismahaar786@gmail.com'

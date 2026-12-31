@@ -29,3 +29,9 @@ export const gallery =
   'flex flex-col justify-center bg-[linear-gradient(155deg,#edf4ff,#cedeff)] ' +
   'p-[clamp(18px,3vw,40px)] min-[901px]:[dialog_&]:sticky min-[901px]:[dialog_&]:top-0 ' +
   'min-[901px]:[dialog_&]:max-h-[88dvh] max-[901px]:[dialog_&]:pt-[58px]'
+
+export const panel =
+  'border border-line rounded-[22px] p-[clamp(22px,2.5vw,36px)] shadow-[0_8px_28px_#12265606] ' +
+  'transition duration-250 hover:border-[#c5d7fc] hover:shadow-[0_10px_34px_#1226560d]'
+export const panelTitle = 'text-[clamp(21px,1.8vw,26px)] my-2 leading-[1.3]'
+export const iconBox = 'grid size-12 shrink-0 place-items-center rounded-2xl'
