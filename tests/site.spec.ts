@@ -112,8 +112,12 @@ test('all nine galleries, video playback and demo links', async ({ page }) => {
     expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
     for (const i of [1, 2]) {
       await dialog.getByLabel('Show image ' + i).click()
+      // The outgoing and incoming slides briefly share the same grid cell.
+      const slide = dialog.locator('img.media')
+      await expect(slide).toHaveCount(1)
+      await expect(slide).toHaveAttribute('alt', new RegExp('view ' + i + '$'))
       await expect
-        .poll(() => dialog.locator('img.media').evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .poll(() => slide.evaluate((img: HTMLImageElement) => img.naturalWidth))
         .toBeGreaterThan(0)
     }
     await dialog.getByLabel('Show video').click()

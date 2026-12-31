@@ -39,7 +39,7 @@ Edit Tailwind utilities in the React components. Shared button, layout, tag and 
 
 [Reveal](src/components/Reveal.tsx) uses React Intersection Observer to trigger a Motion entrance once per mount. Use `<Reveal as="article" delay={0.06}>` for a card. The delay is in seconds. The component renders a div by default. Keep the observed element in the normal page layout so it can enter the viewport.
 
-[main.tsx](src/main.tsx) registers Motion's DOM animation features and respects the device's reduced-motion setting. Import `m` from `motion/react` for interactive elements. The header tracks scroll progress with a motion value, so it can update without rerendering React on each scroll event. Hero keyframes remain in Tailwind. Run `npm run build && npm test` to check both motion preferences.
+[main.tsx](src/main.tsx) registers Motion's DOM animation features and respects the device's reduced-motion setting. Import `m` from `motion/react` for interactive elements. The header tracks scroll progress with a motion value, so it can update without rerendering React on each scroll event. [useHeroMotion](src/hooks/useHeroMotion.ts) coordinates the hero with a scoped GSAP timeline. The final argument of each `.from()` call sets its start time in seconds. The `data-depth` values control how far individual decorations follow the pointer. Tailwind handles their idle floating and Motion handles the [project preview](src/sections/projects/ProjectArt.tsx) springs, gallery slides and experience progress line. Run `npm run build && npm test` to check both motion preferences.
 
 ### Light and dark modes
 

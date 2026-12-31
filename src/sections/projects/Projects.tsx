@@ -5,40 +5,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { projects, type Project } from '../../content/projects'
 import { section, tag } from '../../ui'
 import { SectionTitle } from '../../components/SectionTitle'
+import { ProjectArt } from './ProjectArt'
 import { ProjectDialog } from './ProjectDialog'
-
-const backgrounds: Record<string, string> = {
-  caisro: 'bg-[linear-gradient(145deg,#ece4ff,#b990ff)]',
-  dashboard: 'bg-[linear-gradient(145deg,#d2f7f2,#67ccc2)]',
-  scribe: 'bg-[linear-gradient(135deg,#fee3ff,#b399ee)]',
-  relay: 'bg-[linear-gradient(135deg,#ffeec9,#ff9b76)]',
-  atlas: 'bg-[linear-gradient(135deg,#c8f2ff,#7bb6ed)]',
-  ledger: 'bg-[linear-gradient(135deg,#defacb,#86cfb0)]',
-  studio: 'bg-[linear-gradient(135deg,#ffe6dc,#ea9393)]',
-  pulse: 'bg-[linear-gradient(135deg,#c6d4ff,#a59ae9)]',
-}
-function ProjectArt({ project }: { project: Project }) {
-  return (
-    <span
-      className={
-        'max-[821px]:aspect-[1.68] grid w-full aspect-[1.43] items-end justify-items-center overflow-hidden rounded-[20px] ' +
-        (backgrounds[project.id] ?? 'bg-[linear-gradient(135deg,#d9e8ff,#869ffd)]')
-      }
-      aria-hidden="true"
-    >
-      <img
-        className="w-[88%] max-[821px]:w-[80%] shadow-[0_10px_30px_#1a254839] rounded-t-[9px]
-          transition-transform duration-450 ease-[cubic-bezier(.2,.7,.25,1)] group-hover:scale-105
-          group-hover:-translate-y-[3%]"
-        src={project.images[0]}
-        loading="lazy"
-        width="1120"
-        height="672"
-        alt=""
-      />
-    </span>
-  )
-}
 
 export function Projects({ id }: { id: string }) {
   const [selected, setSelected] = useState<Project>()

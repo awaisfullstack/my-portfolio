@@ -1,9 +1,13 @@
+import { useRef } from 'react'
+import { m, useScroll } from 'motion/react'
 import { Reveal } from '../components/Reveal'
 import { roles } from '../content/experience'
 import { SectionTitle } from '../components/SectionTitle'
 import { section } from '../ui'
 
 export function Experience({ id }: { id: string }) {
+  const timeline = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: timeline, offset: ['start 75%', 'end 65%'] })
   return (
     <section
       id={id}
@@ -13,7 +17,12 @@ export function Experience({ id }: { id: string }) {
       }
     >
       <SectionTitle label="Career" title="Experience" />
-      <div className="max-[1001px]:pl-1.5">
+      <div ref={timeline} className="relative max-[1001px]:pl-1.5">
+        <m.div
+          aria-hidden
+          style={{ scaleY: scrollYProgress }}
+          className="absolute left-0 max-[1001px]:left-1.5 top-3 bottom-0 w-0.5 origin-top bg-linear-to-b from-brand via-brand to-transparent motion-reduce:hidden"
+        />
         {roles.map((role, index) => (
           <Reveal
             as="article"

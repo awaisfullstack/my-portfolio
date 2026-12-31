@@ -20,3 +20,29 @@ test('cards enter once and stay readable with reduced motion', async ({ page }, 
   await expect(card).not.toBeInViewport()
   await expect(card).toHaveCSS('opacity', '1')
 })
+
+test('hero decorations and project previews respond to pointer motion only when enabled', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/')
+  const reduced = testInfo.project.use.reducedMotion === 'reduce'
+  const tile = page.locator('.react')
+  await expect(page.getByRole('heading', { name: 'Muhammad Awais' })).toBeVisible()
+  await expect(page.locator('[data-letter]').last()).toHaveCSS('opacity', '1')
+  await page.mouse.move(96, 170)
+  if (reduced) {
+    await expect(tile).toHaveCSS('--dx', '0')
+  } else {
+    await expect(tile).not.toHaveCSS('--dx', '0')
+  }
+
+  const frame = page.locator('.card').first().locator('img').locator('..')
+  await frame.hover({ position: { x: 45, y: 45 } })
+  if (reduced) {
+    await expect(frame).toHaveCSS('transform', 'none')
+  } else {
+    await expect(frame).not.toHaveCSS('transform', 'none')
+    await page.mouse.move(0, 0)
+    await expect(frame).toHaveCSS('transform', 'none')
+  }
+})
