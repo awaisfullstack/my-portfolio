@@ -15,7 +15,7 @@ test('portfolio navigation, projects, contact and résumé', async ({ page }, te
     await page.getByRole('button', { name: 'Open menu' }).click()
     await page.getByRole('link', { name: 'Experience' }).click()
     await expect(page.locator('nav')).toBeHidden()
-    await expect(page.getByText('Brackets (Pvt.) Ltd.')).toBeInViewport()
+    await expect(page.locator('#experience').getByText('Brackets (Pvt.) Ltd.')).toBeInViewport()
     await page.locator('.brand').click()
   } else {
     await expect(page.locator('.react')).toHaveCSS('animation-name', 'float')
@@ -48,19 +48,20 @@ test('portfolio navigation, projects, contact and résumé', async ({ page }, te
   expect(errors).toEqual([])
 })
 
-test('dedicated pages, CV skills and certificates', async ({ page }, testInfo) => {
+test('single-page navigation, CV skills and certificates', async ({ page }, testInfo) => {
   await page.goto('/')
-  await expect(page.locator('.stack')).toHaveCount(0)
+  await expect(page.locator('main section[id]')).toHaveCount(7)
+  await expect(page.locator('h1')).toHaveCount(1)
+  const initialPage = await page.evaluate(() => performance.timeOrigin)
   for (const name of ['Skills', 'Certificates', 'Contact', 'Projects']) {
     if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open menu' }).click()
     await page.locator('nav').getByText(name, { exact: true }).click()
-    if (name === 'Projects') {
-      await expect(page.locator('#projects h2')).toBeInViewport()
-      break
-    }
-    await expect(page).toHaveURL('/' + name.toLowerCase() + '/')
-    await page.reload()
-    await expect(page.locator('h1')).toBeVisible()
+    const anchor = '#' + name.toLowerCase()
+    await expect(page).toHaveURL('/' + anchor)
+    await expect(page.locator(anchor + ' h2').first()).toBeInViewport()
+    await expect(page.locator('nav [aria-current]')).toHaveText(name)
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(initialPage)
+    if (name === 'Projects') break
     expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true)
     if (name === 'Skills') {
       for (const skill of [
@@ -116,11 +117,21 @@ test('all nine galleries, video playback and demo links', async ({ page }) => {
         .toBeGreaterThan(0)
     }
     await dialog.getByLabel('Show video').click()
-    await expect.poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0)
+    await expect
+      .poll(() => dialog.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime))
+      .toBeGreaterThan(0)
     await expect(dialog.getByRole('link')).toHaveAttribute('href', /demo=/)
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
   }
   await page.goto('/?demo=scribe')
   await expect(page.locator('h1')).toHaveText('Scribe AI')
+})
+
+test('previous page URLs reach the matching section', async ({ page }) => {
+  for (const section of ['skills', 'certificates', 'contact']) {
+    await page.goto('/' + section + '/')
+    await expect(page).toHaveURL('/#' + section)
+    await expect(page.locator('#' + section + ' h2')).toBeInViewport()
+  }
 })

@@ -90,25 +90,33 @@ const certificates = [
   ['Front-End Development', 'Coursera', 'Web development'],
 ]
 
-function PageHeading({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+export function SectionTitle({
+  label,
+  title,
+  children,
+}: {
+  label: string
+  title: string
+  children?: ReactNode
+}) {
   return (
     <div className="heading">
       <span>{label}</span>
-      <h1>
+      <h2>
         {title}
         <b className="text-brand">.</b>
-      </h1>
-      <p>{children}</p>
+      </h2>
+      {children && <p>{children}</p>}
     </div>
   )
 }
 
 export function Skills({ children }: { children: ReactNode }) {
   return (
-    <div className="wrap subpage">
-      <PageHeading label="Toolkit" title="Skills">
+    <section id="skills" className="wrap section border-0 border-t border-solid border-line">
+      <SectionTitle label="Toolkit" title="Skills">
         From responsive React interfaces to API design, authentication and database migrations.
-      </PageHeading>
+      </SectionTitle>
       {children}
       <div className="skill-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map(({ name, icon: Icon, items }, index) => (
@@ -116,7 +124,7 @@ export function Skills({ children }: { children: ReactNode }) {
             <div className="icon-box">
               <Icon />
             </div>
-            <h2>{name}</h2>
+            <h3>{name}</h3>
             {index >= 6 && <p className="text-sm font-semibold text-brand">Exploring</p>}
             <ul className="tags mt-4 flex list-none flex-wrap gap-2 p-0">
               {items.map((item) => (
@@ -128,16 +136,16 @@ export function Skills({ children }: { children: ReactNode }) {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 
 export function Certificates() {
   return (
-    <div className="wrap subpage">
-      <PageHeading label="Learning" title="Certificates">
+    <section id="certificates" className="wrap section border-0 border-t border-solid border-line">
+      <SectionTitle label="Learning" title="Certificates">
         An apprenticeship in full stack development and training in web development, cloud and AI.
-      </PageHeading>
+      </SectionTitle>
       <div className="grid gap-5 md:grid-cols-2">
         {certificates.map(([name, issuer, topic], i) => (
           <article
@@ -149,7 +157,7 @@ export function Certificates() {
             </div>
             <div>
               <p className="text-sm font-bold">{issuer}</p>
-              <h2>{name}</h2>
+              <h3>{name}</h3>
               <p>{topic}</p>
             </div>
           </article>
@@ -163,18 +171,21 @@ export function Certificates() {
       >
         View CV <ArrowUpRight />
       </a>
-    </div>
+    </section>
   )
 }
 
 export function Contact({ children }: { children: ReactNode }) {
   const [draft, setDraft] = useState(false)
   return (
-    <div className="wrap subpage grid items-start gap-10 lg:grid-cols-2">
+    <section
+      id="contact"
+      className="wrap section border-0 border-t border-solid border-line grid items-start gap-10 lg:grid-cols-2"
+    >
       <div>
-        <PageHeading label="Contact" title="Let’s talk">
+        <SectionTitle label="Contact" title="Let’s talk">
           Have a project or role in mind? Tell me what you’re building, your timeline and how I can help.
-        </PageHeading>
+        </SectionTitle>
         {children}
         <div className="mt-6 flex gap-5 font-semibold text-brand">
           <a href="https://github.com/awaisfullstack" className="flex items-center gap-1">
@@ -231,6 +242,6 @@ export function Contact({ children }: { children: ReactNode }) {
             : 'Your email app will open so you can review and send the message.'}
         </p>
       </form>
-    </div>
+    </section>
   )
 }

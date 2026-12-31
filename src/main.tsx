@@ -27,16 +27,11 @@ import {
   type SimpleIcon,
 } from 'simple-icons'
 import { projects, roles, email } from './data'
-import { Contact, Skills, Certificates } from './Pages'
+import { Contact, Skills, Certificates, SectionTitle } from './Sections'
 import { ProjectArt, Gallery, SampleDemo } from './ProjectArt'
 import './styles.css'
 
-const page = location.pathname.split('/')[1]
 const navigation = ['Home', 'Projects', 'Experience', 'About', 'Skills', 'Certificates', 'Contact']
-function destination(item: string) {
-  const key = item.toLowerCase()
-  return ['skills', 'certificates', 'contact'].includes(key) ? '/' + key + '/' : '/#' + key
-}
 const tech: [SimpleIcon, string, string][] = [
   [siReact, 'React', '#09b9e9'],
   [siNextdotjs, 'Next.js', '#10121a'],
@@ -83,10 +78,6 @@ function Header() {
   const [active, setActive] = useState('home')
   const menu = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (['skills', 'certificates', 'contact'].includes(page)) {
-      setActive(page)
-      return
-    }
     if (location.hash)
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
     const sections = document.querySelectorAll('main section[id]')
@@ -95,11 +86,16 @@ function Header() {
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= innerHeight * 0.36) current = section.id
       })
-      setActive(current)
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      setActive(atBottom ? 'contact' : current)
     }
     updateActive()
     window.addEventListener('scroll', updateActive, { passive: true })
-    return () => window.removeEventListener('scroll', updateActive)
+    window.addEventListener('resize', updateActive)
+    return () => {
+      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('resize', updateActive)
+    }
   }, [])
   return (
     <header
@@ -122,7 +118,7 @@ function Header() {
       >
         <a
           className="brand flex items-center text-[26px] font-extrabold tracking-[-.06em]"
-          href="/#home"
+          href="#home"
           aria-label="Awais home"
         >
           <img src="/mark.svg" alt="" />
@@ -130,7 +126,7 @@ function Header() {
         </a>
         <div className="actions order-1 flex items-center gap-[27px]">
           <Socials />
-          <a className="btn dark" href="/contact/">
+          <a className="btn dark" href="#contact">
             Let’s talk <ArrowUpRight size={18} />
           </a>
           <button
@@ -148,7 +144,7 @@ function Header() {
           {navigation.map((item) => (
             <a
               key={item}
-              href={destination(item)}
+              href={'#' + item.toLowerCase()}
               aria-current={active === item.toLowerCase() ? 'location' : undefined}
             >
               {item}
@@ -251,18 +247,6 @@ function Hero() {
         <Illustration />
       </div>
     </section>
-  )
-}
-
-function SectionTitle({ label, title }: { label: string; title: string }) {
-  return (
-    <div className="heading">
-      <span>{label}</span>
-      <h2>
-        {title}
-        <b>.</b>
-      </h2>
-    </div>
   )
 }
 
@@ -406,10 +390,7 @@ function Background() {
             <GraduationCap />
             <h3>BS in Information Technology</h3>
             <p>University of the Punjab, Lahore · 2021–2025</p>
-            <a
-              href="/certificates/"
-              className="mt-4 inline-flex items-center gap-2 font-bold text-brand"
-            >
+            <a href="#certificates" className="mt-4 inline-flex items-center gap-2 font-bold text-brand">
               View certificates <ArrowUpRight size={18} />
             </a>
           </div>
@@ -456,20 +437,10 @@ function Footer() {
   return (
     <footer className="bg-ink text-white">
       <div className="wrap">
-        {page !== 'contact' && (
-          <div className="flex flex-wrap items-center justify-between gap-4 py-10">
-            <h2>
-              Let’s talk<span>.</span>
-            </h2>
-            <a className="btn bg-brand text-white" href="/contact/">
-              Get in touch <ArrowUpRight />
-            </a>
-          </div>
-        )}
         <div className="bottom flex items-center gap-[26px] border-0 border-t border-solid border-[#ffffff26] py-[25px]">
           <small>© {new Date().getFullYear()} Muhammad Awais</small>
           <Socials />
-          <a href="#root" aria-label="Back to top">
+          <a href="#home" aria-label="Back to top">
             <ArrowUp />
           </a>
         </div>
@@ -481,38 +452,33 @@ function Footer() {
 function App() {
   const demoId = new URLSearchParams(location.search).get('demo')
   const demo = projects.find((project) => project.id === demoId)
-  if (!page && demo) return <SampleDemo project={demo} />
+  if (demo) return <SampleDemo project={demo} />
   return (
     <>
       <Header />
       <main>
-        {page === 'skills' ? (
-          <Skills>
-            <div className="stack flex min-h-[108px] items-center gap-[3.3%] border-0 border-y border-solid border-line">
-              <h2>Tech stack</h2>
-              <ul className="flex flex-1 list-none items-center justify-between p-0">
-                {tech.map(([icon, name, color]) => (
-                  <li key={name} className="flex items-center">
-                    <Icon icon={icon} color={color} />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Skills>
-        ) : page === 'certificates' ? (
-          <Certificates />
-        ) : page === 'contact' ? (
-          <Contact>
-            <Email />
-          </Contact>
-        ) : (
-          <>
-            <Hero />
-            <Projects />
-            <Background />
-          </>
-        )}
+        <Hero />
+        <Projects />
+        <Background />
+        <Skills>
+          <div className="stack flex min-h-[108px] items-center gap-[3.3%] border-0 border-y border-solid border-line">
+            <h3>Tech stack</h3>
+            <ul className="flex flex-1 list-none items-center justify-between p-0">
+              {tech.map(([icon, name, color]) => (
+                <li key={name} className="flex items-center">
+                  <Icon icon={icon} color={color} />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Skills>
+
+        <Certificates />
+
+        <Contact>
+          <Email />
+        </Contact>
       </main>
       <Footer />
     </>

@@ -83,7 +83,7 @@ p, dialog li { color: var(--color-muted); line-height: 1.75 }
 .react { width: 15%; left: 5%; top: 18%; rotate: -13deg; --edge: #dbe4f6; background: linear-gradient(150deg,white 50%,#eff6ff) }
 .braces { width: 13%; right: 5%; top: 14%; rotate: 13deg; color: white; --edge: #1440bc; background: linear-gradient(145deg,#6198ff,#134dff 75%); animation-delay: -1.6s }
 .terminal { width: 13%; right: 0%; bottom: 22%; color: white; background: linear-gradient(145deg,#424e66,#101624); --edge: #050f21; rotate: 10deg; animation-delay: -3.3s }
-.stack h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; font-weight: 750; color: #5a677d; border-right: 1px solid #d5dce8; padding: 7px 3.3% 7px 0; white-space: nowrap }
+.stack h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; font-weight: 750; color: #5a677d; border-right: 1px solid #d5dce8; padding: 7px 3.3% 7px 0; white-space: nowrap }
 .stack li { gap: 8px; font-size: clamp(14px,1.16vw,17px); font-weight: 700; letter-spacing: -.035em; transition: transform .24s }
 .stack li:hover { transform: translateY(-4px) }
 .stack svg { width: 1.8em; height: 1.8em }
@@ -134,8 +134,7 @@ h3 { font-size: clamp(20px,1.65vw,25px); letter-spacing: -.035em }
 .education svg { position: absolute; top: 1px; left: 0; color: var(--color-brand) }
 .education h3 { font-size: 18px; margin-bottom: 4px }
 .education p { font-size: 15px }
-footer h2 { font-size: clamp(56px,6vw,88px) }
-footer h2 span, footer a:not(.btn):hover, footer .socials a:hover { color: #83aeff }
+footer a:not(.btn):hover, footer .socials a:hover { color: #83aeff }
 footer a { gap: 10px; font-weight: 600 }
 .bottom small { margin-right: auto; color: #c7d3ef }
 @supports (animation-timeline: view()) {
@@ -150,7 +149,7 @@ footer a { gap: 10px; font-weight: 600 }
 @media (max-width: 1160px) {
   .wrap { width: 89% }
   .stack { gap: 2% }
-  .stack h2 { padding-right: 2%; font-size: 12px }
+  .stack h3 { padding-right: 2%; font-size: 12px }
   .stack li { gap: 6px }
   .lead { max-width: 95% }
   .actions { gap: 18px }
@@ -162,7 +161,7 @@ footer a { gap: 10px; font-weight: 600 }
   :root { --bar: 72px }
   header .socials { display: none }
   .stack { flex-direction: column; padding: 22px 0 28px; gap: 18px }
-  .stack h2 { border: none; padding: 0 }
+  .stack h3 { border: none; padding: 0 }
   .stack ul { width: 100% }
   .stack li { flex-direction: column; gap: 7px; font-size: 13px }
   .stack li:last-child { gap: 7px }
@@ -219,7 +218,7 @@ footer a { gap: 10px; font-weight: 600 }
   .position { flex-direction: column-reverse; align-items: flex-start }
   .position span { font-size: 13px }
   .roles article { padding-left: 22px }
-  .split p, footer p { font-size: 15px }
+  .split p { font-size: 15px }
   .education { padding: 24px 18px }
   .education div { padding-left: 32px }
   .education svg { width: 20px; height: 20px }
@@ -250,13 +249,11 @@ footer a { gap: 10px; font-weight: 600 }
  nav {display:none; position:absolute; top:100%; right:0; padding:20px 32px; background:white; border-radius:16px; box-shadow:0 12px 30px #172d501e}
  nav.open {display:flex;flex-direction:column;align-items:start;gap:4px}
 }
-.subpage { padding-block:clamp(48px,6vw,90px); min-height:75vh; animation:enter .45s ease-out }
-.subpage h1 { font-size:clamp(44px,6vw,80px); margin-block:14px 22px }
-.subpage .heading p { max-width:620px; font-size:clamp(16px,1.35vw,19px) }
+.heading p { margin-top:16px; max-width:620px; font-size:clamp(16px,1.35vw,19px) }
 .stack { margin-bottom:42px }
 .panel { border:1px solid var(--color-line); padding:clamp(22px,2.5vw,36px); border-radius:22px; box-shadow:0 8px 28px #12265606; transition:box-shadow .25s, border-color .25s }
 .panel:hover { border-color:#c5d7fc; box-shadow:0 10px 34px #1226560d }
-.panel h2 { font-size:clamp(21px,1.8vw,26px); letter-spacing:-.035em; margin:8px 0; line-height:1.3 }
+.panel h3 { font-size:clamp(21px,1.8vw,26px); letter-spacing:-.035em; margin:8px 0; line-height:1.3 }
 .icon-box { @apply grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eff4ff] text-brand }
 .skill-grid .icon-box { margin-bottom:20px }
 .certificate { display:flex; align-items:start; gap:20px }

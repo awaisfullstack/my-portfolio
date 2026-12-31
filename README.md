@@ -14,9 +14,9 @@ Use Node.js 24 and npm. Run these commands from the repository root.
 
 ## Content
 
-The build includes `/`, `/skills/`, `/certificates/` and `/contact/`. Deploy the entire `dist/` directory at the site root. The contact form opens a draft in the visitor’s default email app.
+All portfolio sections share one page. The previous Skills, Certificates and Contact URLs redirect to their section anchors. Deploy the entire `dist/` directory at the site root. The contact form opens a draft in the visitor’s default email app.
 
-- Edit the skills and certificate lists in `src/Pages.tsx` and the project entries, roles and email in `src/data.ts`.
+- Edit the skills and certificate lists in `src/Sections.tsx` and the project entries, roles and email in `src/data.ts`.
 - To replace a sample project, update its name, subtitle, summary, highlights and stack. Remove `sample: true` when it represents real work.
 - Replace `...preview('id')` with `images: ['/projects/first.png', '/projects/second.png'], video: '/projects/demo.mp4'`. Put files under `public/projects/`. Alternatively keep the helper and replace the files using the same names. Images use a 5:3 aspect ratio.
 - Add `url: 'https://your-project.example'` for a live project link. Until then the link opens a local demo with sample media.
