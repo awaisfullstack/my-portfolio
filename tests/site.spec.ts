@@ -135,3 +135,27 @@ test('previous page URLs reach the matching section', async ({ page }) => {
     await expect(page.locator('#' + section + ' h2')).toBeInViewport()
   }
 })
+
+test('each certificate opens its details and a full-size image', async ({ page }) => {
+  await page.goto('/#certificates')
+  const cards = page.locator('.certificate')
+  await expect(cards).toHaveCount(5)
+  for (const [i, card] of (await cards.all()).entries()) {
+    const trigger = card.getByRole('button')
+    const name = await card.locator('h3').innerText()
+    await trigger.click()
+    const modal = page.getByRole('dialog', { name })
+    await expect(modal).toBeVisible()
+    await expect(modal.getByText('Related skills')).toBeVisible()
+    const photo = modal.getByRole('img')
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0)
+    await expect(modal.getByRole('link')).toHaveAttribute('href', (await photo.getAttribute('src'))!)
+    expect(await modal.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
+    if (i % 2) await page.keyboard.press('Escape')
+    else await modal.getByRole('button', { name: 'Close certificate' }).click()
+    await expect(modal).toBeHidden()
+    await expect(trigger).toBeFocused()
+  }
+})

@@ -1,3 +1,4 @@
+import { DetailDialog } from './DetailDialog'
 import { useState, type ReactNode } from 'react'
 import {
   ArrowUpRight,
@@ -79,15 +80,51 @@ const skills = [
   },
 ]
 const certificates = [
-  [
-    'Full Stack Development',
-    'Brackets (Pvt.) Ltd.',
-    'Pakistan Software Export Board Apprenticeship Program · Batch II',
-  ],
-  ['Microsoft Azure AI Essentials Professional Certificate', 'Microsoft & LinkedIn', 'Cloud & AI'],
-  ['Artificial Intelligence (AI)', 'DeepLearning.AI', 'Artificial intelligence'],
-  ['RESTful APIs with Node.js and Express', 'LinkedIn Learning', 'Backend development'],
-  ['Front-End Development', 'Coursera', 'Web development'],
+  {
+    name: 'Full Stack Development',
+    issuer: 'Brackets (Pvt.) Ltd.',
+    topic: 'Pakistan Software Export Board Apprenticeship Program · Batch II',
+    description:
+      'During my apprenticeship at Brackets, I built Next.js interfaces and REST APIs, implemented role-based access and managed database migrations.',
+    skills: ['Next.js', 'NestJS', 'PostgreSQL', 'MongoDB'],
+    image: '/credentials/full-stack.svg',
+  },
+  {
+    name: 'Microsoft Azure AI Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn',
+    topic: 'Cloud & AI',
+    description:
+      'A professional learning path about cloud-based AI and how Azure services can bring language and vision capabilities into applications.',
+    skills: ['Microsoft Azure', 'AI services', 'Cloud computing'],
+    image: '/credentials/azure.svg',
+  },
+  {
+    name: 'Artificial Intelligence (AI)',
+    issuer: 'DeepLearning.AI',
+    topic: 'Artificial intelligence',
+    description:
+      'An introduction to how AI systems learn from data, what they can do and how to identify useful applications for them.',
+    skills: ['AI fundamentals', 'Machine learning', 'Data'],
+    image: '/credentials/ai.svg',
+  },
+  {
+    name: 'RESTful APIs with Node.js and Express',
+    issuer: 'LinkedIn Learning',
+    topic: 'Backend development',
+    description:
+      'Building HTTP endpoints with Express, from routing incoming requests to returning structured responses and handling errors.',
+    skills: ['Node.js', 'Express.js', 'REST APIs', 'HTTP'],
+    image: '/credentials/apis.svg',
+  },
+  {
+    name: 'Front-End Development',
+    issuer: 'Coursera',
+    topic: 'Web development',
+    description:
+      'Creating responsive web interfaces with semantic HTML, styling layouts with CSS and adding interactions with JavaScript.',
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'Responsive design'],
+    image: '/credentials/frontend.svg',
+  },
 ]
 
 export function SectionTitle({
@@ -141,28 +178,71 @@ export function Skills({ children }: { children: ReactNode }) {
 }
 
 export function Certificates() {
+  const [selected, setSelected] = useState<(typeof certificates)[number]>()
+
   return (
     <section id="certificates" className="wrap section border-0 border-t border-solid border-line">
       <SectionTitle label="Learning" title="Certificates">
         An apprenticeship in full stack development and training in web development, cloud and AI.
       </SectionTitle>
       <div className="grid gap-5 md:grid-cols-2">
-        {certificates.map(([name, issuer, topic], i) => (
+        {certificates.map((certificate, i) => (
           <article
-            key={name}
-            className={'panel certificate ' + (i === 0 ? 'featured md:col-span-2' : '')}
+            key={certificate.name}
+            className={'panel certificate relative ' + (i === 0 ? 'featured md:col-span-2' : '')}
           >
             <div className="icon-box">
               <Award />
             </div>
             <div>
-              <p className="text-sm font-bold">{issuer}</p>
-              <h3>{name}</h3>
-              <p>{topic}</p>
+              <p className="text-sm font-bold">{certificate.issuer}</p>
+              <h3>{certificate.name}</h3>
+              <p>{certificate.topic}</p>
+              <button
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand after:absolute after:inset-0 after:rounded-[22px] after:content-['']"
+                aria-label={'View details for ' + certificate.name}
+                aria-haspopup="dialog"
+                onClick={() => setSelected(certificate)}
+              >
+                View details <ArrowUpRight size={17} />
+              </button>
             </div>
           </article>
         ))}
       </div>
+      {selected && (
+        <DetailDialog kind="certificate" close={() => setSelected(undefined)}>
+          <div className="gallery">
+            <a
+              href={selected.image}
+              target="_blank"
+              rel="noreferrer"
+              className="block text-center font-bold text-brand"
+            >
+              <img
+                className="w-full max-h-[55dvh] object-contain drop-shadow-lg"
+                src={selected.image}
+                alt={selected.name + ' certificate preview'}
+              />
+              <span className="mt-5 inline-flex items-center gap-2 text-sm">
+                Open full image <ArrowUpRight size={17} />
+              </span>
+            </a>
+          </div>
+          <article>
+            <p className="eyebrow">{selected.issuer}</p>
+            <h2 id="certificate-title">{selected.name}</h2>
+            <p className="mb-4 font-semibold text-ink">{selected.topic}</p>
+            <p>{selected.description}</p>
+            <h3>Related skills</h3>
+            <div className="tags mt-3 flex flex-wrap gap-2">
+              {selected.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </article>
+        </DetailDialog>
+      )}
       <a
         className="btn primary mt-8 w-fit bg-brand text-white"
         href="/Muhammad-Awais-CV.pdf"

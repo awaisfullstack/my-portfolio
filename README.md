@@ -21,3 +21,4 @@ All portfolio sections share one page. The previous Skills, Certificates and Con
 - Replace `...preview('id')` with `images: ['/projects/first.png', '/projects/second.png'], video: '/projects/demo.mp4'`. Put files under `public/projects/`. Alternatively keep the helper and replace the files using the same names. Images use a 5:3 aspect ratio.
 - Add `url: 'https://your-project.example'` for a live project link. Until then the link opens a local demo with sample media.
 - The generated avatar is in `public/developer.webp`. Keep the public CV at `public/Muhammad-Awais-CV.pdf` free of private contact details.
+- Certificate details live in the `certificates` array in `src/Sections.tsx`. The images in `public/credentials/` are labeled sample previews. To use real photos, place the files in that directory and change each `image` path to match (for example, `/credentials/azure.jpg`). Check that each image is safe to share publicly.

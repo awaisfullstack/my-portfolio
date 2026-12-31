@@ -300,3 +300,5 @@ dialog h3 {font-size:19px}
  .gallery button {width:29%;font-size:12px}
  .gallery button svg {width:16px}
 }
+#certificate-title { font-size:clamp(24px, 3vw, 36px); line-height:1.2 }
+.certificate:hover button { text-decoration:underline; text-underline-offset:4px }

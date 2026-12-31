@@ -1,3 +1,4 @@
+import { DetailDialog } from './DetailDialog'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -253,62 +254,39 @@ function Hero() {
 type Project = (typeof projects)[number]
 
 function ProjectDialog({ project, close }: { project: Project; close: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const current = dialog.current!
-    current.showModal()
-    return () => current.close()
-  }, [])
   return (
-    <dialog
-      className="w-[92%] max-w-[1160px] max-h-[88dvh] rounded-[22px] border-none p-0 text-inherit"
-      ref={dialog}
-      aria-labelledby="project-title"
-      onClose={close}
-      onClick={(e) => {
-        if (e.target === dialog.current) dialog.current.close()
-      }}
-    >
-      <div className="modal-layout">
-        <button
-          className="absolute z-10 right-4 top-4 rounded-full bg-[#eef3fa] p-2 hover:bg-[#dde8ff]"
-          aria-label="Close project"
-          onClick={() => dialog.current?.close()}
+    <DetailDialog kind="project" close={close}>
+      <Gallery project={project} />
+      <article>
+        <p className="eyebrow">
+          {project.sample ? 'Sample · ' : ''}
+          {project.subtitle}
+        </p>
+        <h2 id="project-title">{project.name}</h2>
+        <p>{project.summary}</p>
+        <h3>{project.sample ? 'Planned features' : 'What I built'}</h3>
+        <ul>
+          {project.highlights.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <h3>Technologies</h3>
+        <div className="tags mt-[18px] flex flex-wrap gap-[7px]">
+          {project.stack.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        <a
+          href={project.url || '/?demo=' + encodeURIComponent(project.id)}
+          target="_blank"
+          rel="noreferrer"
+          className="btn primary mt-6 w-fit bg-brand text-white"
         >
-          <X />
-        </button>
-        <Gallery project={project} />
-        <article>
-          <p className="eyebrow">
-            {project.sample ? 'Sample · ' : ''}
-            {project.subtitle}
-          </p>
-          <h2 id="project-title">{project.name}</h2>
-          <p>{project.summary}</p>
-          <h3>{project.sample ? 'Planned features' : 'What I built'}</h3>
-          <ul>
-            {project.highlights.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <h3>Technologies</h3>
-          <div className="tags mt-[18px] flex flex-wrap gap-[7px]">
-            {project.stack.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-          <a
-            href={project.url || '/?demo=' + encodeURIComponent(project.id)}
-            target="_blank"
-            rel="noreferrer"
-            className="btn primary mt-6 w-fit bg-brand text-white"
-          >
-            {project.url ? 'Visit project' : 'Open sample demo'}
-            <ArrowUpRight />
-          </a>
-        </article>
-      </div>
-    </dialog>
+          {project.url ? 'Visit project' : 'Open sample demo'}
+          <ArrowUpRight />
+        </a>
+      </article>
+    </DetailDialog>
   )
 }
 
