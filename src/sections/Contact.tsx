@@ -5,7 +5,7 @@ import { section, panel, primary } from '../ui'
 import { SectionTitle } from '../components/SectionTitle'
 
 const field =
-  'block w-full mt-[9px] rounded-[11px] border border-[#cdd8ec] bg-white p-3.5 font-[450] resize-y'
+  'block w-full mt-[9px] rounded-[11px] border border-[#cdd8ec] bg-page dark:border-[#435573] p-3.5 font-[450] resize-y'
 
 function Email() {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
@@ -33,7 +33,7 @@ function Email() {
           {email}
         </a>
         <button
-          className="grid size-10 place-items-center rounded-full bg-[#eff4ff] text-brand"
+          className="grid size-10 place-items-center rounded-full bg-[#eff4ff] dark:bg-line text-brand"
           aria-label="Copy email"
           onClick={copy}
         >

@@ -55,7 +55,7 @@ export function Projects({ id }: { id: string }) {
             <span className="mt-[23px] mb-[7px] w-full text-[clamp(20px,1.7vw,26px)] font-[750] tracking-[-.04em] group-hover:text-brand max-[1001px]:text-[19px] max-[821px]:text-[24px] flex items-center justify-between gap-2">
               {project.name}{' '}
               {project.sample && (
-                <small className="mr-auto rounded-md bg-[#eef3fa] px-2 py-1 text-[11px] font-bold tracking-normal text-muted">
+                <small className="mr-auto rounded-md bg-[#eef3fa] dark:bg-line px-2 py-1 text-[11px] font-bold tracking-normal text-muted">
                   Sample
                 </small>
               )}{' '}

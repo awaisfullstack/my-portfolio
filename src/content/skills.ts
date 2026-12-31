@@ -29,7 +29,7 @@ type SkillGroup = {
 
 export const tech: readonly [icon: SimpleIcon, name: string, color: string][] = [
   [siReact, 'React', '#09b9e9'],
-  [siNextdotjs, 'Next.js', '#10121a'],
+  [siNextdotjs, 'Next.js', 'currentColor'],
   [siTypescript, 'TypeScript', '#3178c6'],
   [siNodedotjs, 'Node.js', '#509b44'],
   [siNestjs, 'NestJS', '#ea174a'],

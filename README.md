@@ -35,6 +35,12 @@ To add a section, create a component in `src/sections` that accepts `{ id }: { i
 
 Edit Tailwind utilities in the React components. Shared button, layout, tag and gallery classes live in `src/ui.ts`. The Tailwind theme, font, global defaults and motion settings live in `src/styles.css`.
 
+### Light and dark modes
+
+The script in `index.html` reads the saved `portfolio-theme` preference before the first paint. If no preference is saved, it uses the operating system setting. [ThemeToggle](src/components/ThemeToggle.tsx) updates the root `dark` class and saves the choice when storage is available.
+
+Use `bg-page`, `bg-surface`, `text-ink`, `text-muted`, `border-line` and `text-brand` for new components. These utilities follow the palette in `src/styles.css`. Use `bg-action` for blue buttons with white labels and `dark:` for component-specific overrides.
+
 ## Content
 
 All portfolio sections share one page. The previous Skills, Certificates and Contact URLs redirect to their section anchors. Deploy the entire `dist/` directory at the site root. The contact form opens a draft in the visitor’s default email app.

@@ -3,7 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Resolve the theme before paint to avoid flashing the wrong palette.
+      let dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      try {
+        const saved = localStorage.getItem('portfolio-theme')
+        if (saved === 'light' || saved === 'dark') dark = saved === 'dark'
+      } catch {
+        // Keep the system preference when storage is unavailable.
+      }
+      document.documentElement.classList.toggle('dark', dark)
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    </script>
     <meta
       name="description"
       content="Muhammad Awais, full stack developer. Explore projects, skills and experience with React, Next.js, Node.js and PostgreSQL."

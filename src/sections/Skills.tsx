@@ -6,7 +6,7 @@ import { panel, iconBox, panelTitle, section, tag } from '../ui'
 function TechStack() {
   return (
     <div className="mb-[42px] short:min-h-24 max-[1161px]:gap-[2%] max-[1001px]:flex-col max-[1001px]:pt-[22px] max-[1001px]:pb-7 max-[1001px]:gap-[18px] max-[741px]:py-[26px]! max-[741px]:gap-[22px] flex min-h-[108px] items-center gap-[3.3%] border-0 border-y border-solid border-line">
-      <h3 className="text-[13px] uppercase tracking-widest font-[750] text-[#5a677d] border-r border-[#d5dce8] py-[7px] pr-[3.3%] whitespace-nowrap max-[1161px]:pr-[2%] max-[1161px]:text-[12px] max-[1001px]:border-0 max-[1001px]:p-0!">
+      <h3 className="text-[13px] uppercase tracking-widest font-[750] text-[#5a677d] dark:text-muted dark:border-line border-r border-[#d5dce8] py-[7px] pr-[3.3%] whitespace-nowrap max-[1161px]:pr-[2%] max-[1161px]:text-[12px] max-[1001px]:border-0 max-[1001px]:p-0!">
         Tech stack
       </h3>
       <ul className="flex flex-1 items-center justify-between max-[1001px]:w-full max-[741px]:flex-wrap max-[741px]:justify-center max-[741px]:gap-y-[22px]">
@@ -38,7 +38,7 @@ export function Skills({ id }: { id: string }) {
       <div className="skill-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map(({ name, icon: Icon, items, exploring }) => (
           <article key={name} className={panel}>
-            <div className={iconBox + ' mb-5 bg-[#eff4ff] text-brand'}>
+            <div className={iconBox + ' mb-5 bg-[#eff4ff] dark:bg-line text-brand'}>
               <Icon />
             </div>
             <h3 className={panelTitle}>{name}</h3>

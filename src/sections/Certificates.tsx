@@ -21,12 +21,12 @@ export function Certificates({ id }: { id: string }) {
             className={
               panel +
               ' certificate group relative flex items-start gap-5 max-[541px]:flex-col max-[541px]:gap-3 ' +
-              (certificate.featured ? 'bg-[linear-gradient(110deg,#edf4ff,#f9fbff)] md:col-span-2' : '')
+              (certificate.featured ? 'bg-[linear-gradient(110deg,#edf4ff,#f9fbff)] dark:bg-[linear-gradient(110deg,#1c345e,#131e33)] md:col-span-2' : '')
             }
           >
             <div
               className={
-                iconBox + (certificate.featured ? ' bg-brand text-white' : ' bg-[#eff4ff] text-brand')
+                iconBox + (certificate.featured ? ' bg-action text-white' : ' bg-[#eff4ff] dark:bg-line text-brand')
               }
             >
               <Award />

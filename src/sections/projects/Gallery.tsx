@@ -7,7 +7,7 @@ const media =
   'media w-full aspect-[5/3] object-contain rounded-xl shadow-[0_10px_30px_#142d5521] bg-white min-[901px]:[dialog_&]:max-h-[55dvh]'
 const thumbnail =
   'flex items-center justify-center gap-1 w-[26%] max-w-[100px] aspect-[1.6] text-[13px] font-bold ' +
-  'bg-white rounded-[9px] aria-pressed:outline-3 aria-pressed:outline-brand ' +
+  'bg-surface rounded-[9px] aria-pressed:outline-3 aria-pressed:outline-brand ' +
   'aria-pressed:outline-offset-2 max-[541px]:w-[29%] max-[541px]:text-[12px] max-[541px]:[&_svg]:w-4'
 
 export function Gallery({ project }: { project: Project }) {

@@ -9,6 +9,8 @@ export function Hero({ id }: { id: string }) {
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10
+          dark:bg-[radial-gradient(ellipse_44%_65%_at_76%_47%,#1b3b7d,#112345_54%,transparent)]
+          dark:max-[741px]:bg-[radial-gradient(ellipse_70%_31%_at_50%_75%,#1b3b7d,transparent)]
           bg-[radial-gradient(ellipse_44%_65%_at_76%_47%,#dae8ff_0%,#eff5ff_54%,transparent_100%)]
           max-[741px]:bg-[radial-gradient(ellipse_70%_31%_at_50%_75%,#d4e6ff,transparent)]"
       />
@@ -30,7 +32,7 @@ export function Hero({ id }: { id: string }) {
         }
       >
         <div className="max-[741px]:w-full">
-          <div className="animate-enter max-[741px]:mx-auto max-[741px]:text-[12px] max-[741px]:px-3 max-[741px]:py-1.5 flex w-fit items-center gap-2.5 rounded-full border border-solid border-[#c8efdc] bg-[#f2fcf7] px-3.5 py-[7px] text-[13px] font-[650] text-[#146442]">
+          <div className="animate-enter max-[741px]:mx-auto max-[741px]:text-[12px] max-[741px]:px-3 max-[741px]:py-1.5 flex w-fit items-center gap-2.5 rounded-full border border-solid border-[#c8efdc] bg-[#f2fcf7] px-3.5 py-[7px] text-[13px] font-[650] text-[#146442] dark:text-emerald-300 dark:bg-emerald-400/10 dark:border-emerald-400/25">
             <i className="size-2 rounded-full bg-[#16bd74] shadow-[0_0_0_4px_#16bd741b] animate-status" />
             Available for work
           </div>

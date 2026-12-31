@@ -16,9 +16,9 @@ export function Experience({ id }: { id: string }) {
         {roles.map((role) => (
           <article
             key={role.company}
-            className="reveal relative pb-10 pl-8 border-l border-[#cfdbf0] last:pb-0 last:border-0
+            className="reveal relative pb-10 pl-8 border-l border-[#cfdbf0] dark:border-line last:pb-0 last:border-0
                 before:absolute before:top-[9px] before:-left-1.5 before:size-[11px]
-                before:rounded-full before:bg-brand before:ring-[6px] before:ring-[#e8efff]
+                before:rounded-full before:bg-brand before:ring-[6px] before:ring-[#e8efff] dark:before:ring-surface
                 max-[741px]:pl-[22px]"
           >
             <div className="max-[741px]:flex-col-reverse max-[741px]:items-start flex items-center justify-between gap-2">
